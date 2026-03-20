@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TakeTwo Instagram Callback</title>
+</head>
+<body>
+  <p>Returning to TakeTwo...</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const state = params.get("state");
+    const error = params.get("error");
+    const errorReason = params.get("error_reason");
+    const errorDescription = params.get("error_description");
+
+    if (error) {
+      document.body.innerHTML =
+        `<p>Instagram login failed.</p>
+         <p>${error}</p>
+         <p>${errorReason || ""}</p>
+         <p>${errorDescription || ""}</p>`;
+    } else if (code) {
+      const appURL =
+        `taketwo://instagram-login?code=${encodeURIComponent(code)}&state=${encodeURIComponent(state || "")}`;
+      window.location.href = appURL;
+    } else {
+      document.body.innerHTML = "<p>No authorization code found.</p>";
+    }
+  </script>
+</body>
+</html>
